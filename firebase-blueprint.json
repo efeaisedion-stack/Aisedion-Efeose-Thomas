@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "ChecklistItem": {
+      "title": "ChecklistItem",
+      "description": "A customized playbook compliance rule created by the user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier of the rule" },
+        "userId": { "type": "string", "description": "UID of the owner" },
+        "question": { "type": "string", "description": "The rule question/title" },
+        "description": { "type": "string", "description": "Details about the rule" }
+      },
+      "required": ["id", "userId", "question", "description"]
+    },
+    "Trade": {
+      "title": "Trade",
+      "description": "A completed trade logged by the user with compliance metrics",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "symbol": { "type": "string" },
+        "type": { "type": "string", "enum": ["LONG", "SHORT"] },
+        "entryDate": { "type": "string" },
+        "exitDate": { "type": "string" },
+        "entryPrice": { "type": "number" },
+        "exitPrice": { "type": "number" },
+        "quantity": { "type": "number" },
+        "risk": { "type": "number" },
+        "pnl": { "type": "number" },
+        "rr": { "type": "number" },
+        "setup": { "type": "string" },
+        "checklistAnswers": { "type": "object" },
+        "notes": { "type": "string" },
+        "complianceGrade": { "type": "number" }
+      },
+      "required": ["id", "userId", "symbol", "type", "entryDate", "exitDate", "entryPrice", "exitPrice", "quantity", "risk", "pnl", "rr", "setup", "checklistAnswers", "complianceGrade"]
+    }
+  },
+  "firestore": {
+    "/checklist/{itemId}": {
+      "schema": "ChecklistItem",
+      "description": "User-specific playbook rules"
+    },
+    "/trades/{tradeId}": {
+      "schema": "Trade",
+      "description": "User-logged completed positions"
+    }
+  }
+}

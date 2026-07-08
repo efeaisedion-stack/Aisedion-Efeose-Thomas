@@ -1,0 +1,6 @@
+{
+  "name": "AuraTrade",
+  "description": "A comprehensive trade journal featuring an equity curve graph, monthly win/loss metrics, performance ratios (RR, profit expectancy, profit factor), entry checklists with compliance grading, and AI-powered weakness analysis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
